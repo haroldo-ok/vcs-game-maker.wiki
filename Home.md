@@ -1,6 +1,6 @@
 # VCS Game Maker Documentation
 
-<sub>Version 0.52.13</sub>
+<sub>Version 0.52.17</sub>
 
 VCS Game Maker is a visual environment for building Atari 2600 games. Build your game's logic with [Blockly](https://www.blockly.com/) blocks, and behind the scenes VCSGM generates [batari Basic](https://github.com/batari-Basic/batari-Basic) source code (along with a bit of assembly), compiles it into an Atari 2600 ROM, and runs that ROM in a built-in emulator preview, using either [6502.ts](https://github.com/6502ts/6502.ts) or [Gopher2600](https://github.com/jetsetilly/gopher2600).
 
@@ -26,5 +26,6 @@ This wiki documents what each tab in the app does.
 ## Other pages
 
 - **[Graphic Editor Toolbar](Graphic-Editor-Toolbar)** — the drawing tools shared by every pixel grid.
+- **[Hotkeys](Hotkeys)** — every keyboard shortcut in the app, tab by tab.
 - **[Emulator](Emulator)** — a collapsible emulator preview pane: playback controls and ROM capacity info.
 - **[Console](Console)** — the compile log/console pane along the bottom: build progress and error messages.

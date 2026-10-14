@@ -1,6 +1,6 @@
 <img alt="image" src="https://github.com/user-attachments/assets/26a0b25e-434e-41e7-9dae-42b8cf05e2a3" />
 
-This tool row appears on every tab with an editable graphics component. Thin vertical dividers split it into sections, listed here from left to right. A tab can add extra controls to some of them, and the Sprites tab moves **Image files** to the left end of the row, before **History**.
+This tool row appears on every tab with an editable graphics component. Every tool with a hotkey shows it in brackets, and the [Hotkeys](Hotkeys) page lists them all. Thin vertical dividers split it into sections, listed here from left to right. A tab can add extra controls to some of them, and the Sprites tab moves **Image files** to the left end of the row, before **History**.
 
 ## View
 
@@ -15,7 +15,7 @@ Sits at the left end of the row. What is in it depends on the tab, but every tab
 ## History
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/undo.svg?v=3" width="24" height="34" align="top" alt="undo icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/redo.svg?v=3" width="24" height="34" align="top" alt="redo icon">  
-**Undo** / **Redo** — step backward/forward through this graphic's edit history.
+**Undo** (**Ctrl+Z**) / **Redo** (**Ctrl+Y**) — step backward/forward through this graphic's edit history.
 
 ## Drawing tools
 
@@ -85,4 +85,5 @@ Only on tabs where the graphic's row count can be changed.
 
 ## Quick colors
 
-On the Sprites, Background and Title tabs, a divider under the row separates it from the **Quick colors** bar, a shortlist of palette colors for painting row colors. Click a swatch to arm it, then click or drag across the row color strip. Drag swatches to reorder them, Alt-click to remove one, and use the chevron to collapse the bar.
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/chevron-down.svg?v=3" width="24" height="34" align="top" alt="chevron down icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/plus.svg?v=3" width="24" height="34" align="top" alt="plus icon">  
+On the Sprites, Background and Title tabs, a divider under the row separates it from the **Quick colors** bar, a shortlist of palette colors for painting row colors. Click a swatch to arm it, then click or drag across the row color strip. Drag swatches to reorder them, Alt-click to remove one, use the plus button to add a color, and use the chevron to collapse the bar.
