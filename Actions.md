@@ -248,7 +248,7 @@ Straight up, down, left or right movement flips just that direction. At an angle
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/object_seek_arrived.png?v=1" width="425" alt="Player 0 arrived at its seek target">
 
-**Player 0/1 set animation to [name]** — Sets the chosen player's active animation by name, in one step. "restart" on (the default) plays the new animation from its first frame; off carries on from the current position in the animation that was playing. "loop" on (the default) replays it from the start every time it ends; off plays it once and leaves it on its last frame (see "Player animation has finished" to react to that moment).
+**Player 0/1 set animation to [name]** — Sets the chosen player's active animation by name, in one step. "restart" on (the default) plays the new animation from its first frame, or from the frame you pick in **at frame [n]** next to it (1, the default, is the first frame; the animation then plays on from that frame); off carries on from the current position in the animation that was playing. "loop" on (the default) replays it from the start every time it ends; off plays it once and leaves it on its last frame (see "Player animation has finished" to react to that moment).
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/sprite_player_set_animation.png?v=1" width="593" alt="Player 0 set animation to Paddle true restart true loop">
 
@@ -260,7 +260,7 @@ Straight up, down, left or right movement flips just that direction. At an angle
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/sprite_player_animation_id_get.png?v=1" width="373" alt="Player 0 current animation ID">
 
-**When Player 0/1 animation has finished** — Runs the connected blocks once, the moment a non-looping animation (see the "loop" checkbox on the Set Animation blocks) reaches its last frame and stops. Never fires for a looping animation (the default), which never actually stops.
+**When Player 0/1 animation has finished** — Runs the connected blocks once, on the single frame the animation ends on: the moment a non-looping animation (see the "loop" checkbox on the Set Animation blocks) reaches its last frame and stops. Never fires for a looping animation (the default), which never actually stops.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/sprite_player_animation_finished.png?v=1" width="426" alt="When Player 0 animation has finished ?">
 
@@ -279,6 +279,10 @@ Straight up, down, left or right movement flips just that direction. At an angle
 **Is [object] scrolling with playfield?** — True while this object currently has playfield-scroll following turned on (see "set scroll with playfield to").
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/sprite_scroll_with_playfield_get.png?v=1" width="443" alt="Is Player 0 scrolling with playfield?">
+
+**Platform [sprite] jump speed [n] gravity [n] max fall speed [n] allow [ ] multi-jump up to [n] jumps [ ] stop at walls left and right** — A platformer jump with gravity, for Players 0 and 1, Players 2 to 9 on DPC+, Missile 0, Missile 1 and the Ball. Put it inside an **if** block (with **Joystick 0 Fire**, say): each time that runs the sprite jumps, and from then on, every frame, the sprite is pulled down by gravity and stops on top of a lit playfield pixel (and under one above it). A new press is needed for each jump; with multi-jump on it can jump again in the air, up to the number of jumps set (at most 4). The numbers are sockets for number, math or variable blocks: jump speed and max fall speed are 1 to 16 pixels a frame, gravity is 1 to 16 eighths of a pixel a frame. The sprite is put exactly on top of the pixels (never overlapping them), and a sprite standing on a pixel does not move at all, so it does not jitter. Walking off an edge makes the sprite fall and counts as a jump used. Left and right are moved by the other blocks; with **stop at walls left and right** ticked, a move left or right that would put the sprite's whole box in a lit pixel is taken back, so the sprite stops against a wall (not needed with an **Undo last move** block for the same sprite). The code is written in assembly and keeps its numbers, speed and state in five bytes a sprite.
+
+**Is [sprite] jumping / falling / on the ground / moving?** — True while a sprite moved by the Platform block is going up, coming down, standing on a playfield pixel, or (moving) has changed its x or y in the last frame. Use it in an if block, to change the animation for each, for example.
 
 ## Input
 
@@ -302,7 +306,7 @@ Straight up, down, left or right movement flips just that direction. At an angle
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/input_keypad_id_get.png?v=1" width="316" alt="Key ID pressed on Keypad 0">
 
-**Collided [object] and [object]** — checks whether two objects collided (Player 0/1, Missile 0/1, Ball, Playfield).
+**Collided [object] and [object] [ ] use box** — checks whether two objects collided (Player 0/1, Missile 0/1, Ball, Playfield). With **use box** ticked, a player and the Playfield are tested with the player's whole box (its full width and height, whatever pixels are lit in it) instead of the hardware flag; the answer is as of the end of the last frame. With the DPC+ kernel the dropdowns also list Players 2 to 9. The hardware flag of DPC+ Player 1 stands for all the virtual sprites (Players 1 to 9) at once, so a project that uses any of Players 2 to 9 compares Player 1 (and Players 2 to 9) by their boxes: for the Playfield with the box test, for another player or a missile or the ball with the boxes (and the hardware flag of the missile or the ball), again as of the end of the last frame.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/collision_get.png?v=1" width="400" alt="Collided Player 0 and Player 0">
 
@@ -356,7 +360,7 @@ Straight up, down, left or right movement flips just that direction. At an angle
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/nibble_set.png?v=2" width="437" alt="set first 4 bits of player0size to 0">
 
-**[built-in variable]** — reads a built-in batari Basic variable directly: player0size, player1size, player0frame, player1frame, framecounter, CTRLPF, NUSIZ0, NUSIZ1, SWCHA, or SWCHB.
+**[built-in variable]** — reads a built-in batari Basic variable directly: player0size, player1size, player0frame, player1frame, framecounter, CTRLPF, NUSIZ0, NUSIZ1, SWCHA, or SWCHB. The list also has the variables the blocks of the open project make, such as the Platform block's state, speed and fraction for a player (platState, platSpeed, platFrac), a Seek block's target and speed, and the timer of Clear text after.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/system_variable_get.png?v=2" width="184" alt="player0size">
 
@@ -502,7 +506,7 @@ If the direction is a Fire angle and **Bounce** has just turned the object aroun
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_colors.png?v=2" width="950" alt="Playfield scroll colors ↑ Up false stop at top/bottom edge true playfield colors true background colors">
 
-**Playfield offset [alternate rows left and right / all left / all right / all up / all down] [whole playfield]** — moves the pixels of the playfield by one pixel in the chosen direction each time it runs, wrapping round, so the holes in a wall drift along (the shield in Yars' Revenge). A pixel that leaves the end of a row carries on at the start of the next row, and one that leaves the last row comes back on the first; all up and all down wrap the top and the bottom. Alternate rows left and right moves one row left, the next right and so on, so the pixels run along the rows like a belt. Untick **whole playfield** to move just an area: **from X [0/8/16/24] Y [row]** to **X [7/15/23/31] Y [row]** (the edges are whole bytes of the playfield, so the width is a multiple of eight pixels, and the rows are counted from 0 like Playfield get pixel). Run it every few frames for a slower drift. Only pixels move; per-row colors stay where they are. It needs no variables and works with the standard kernel (with or without Superchip RAM) and DPC+.
+**Playfield offset [alternate rows left and right / alternate rows right and left / all left / all right / all up / all down] [whole playfield]** — moves the pixels of the playfield by one pixel in the chosen direction each time it runs, wrapping round, so the holes in a wall drift along (the shield in Yars' Revenge). A pixel that leaves the end of a row carries on at the start of the next row, and one that leaves the last row comes back on the first; all up and all down wrap the top and the bottom. Alternate rows left and right moves one row left, the next right and so on, so the pixels run along the rows like a belt; alternate rows right and left starts the other way round (the first row goes right, the next left). Untick **whole playfield** to move just an area: **from X [column] Y [row]** to **X [column] Y [row]** (the columns are any of the playfield's columns 0 to 31 and the rows are counted from 0 like Playfield get pixel; the four numbers can be variables or any math block, and a pixel that leaves one edge of the area goes in at the other edge of the next row). Run it every few frames for a slower drift. Only pixels move; per-row colors stay where they are. It works with the standard kernel (with or without Superchip RAM) and DPC+. With DPC+ the coprocessor does the work, for any area and any direction: a 2 row alternate offset every 4 frames costs about 4 scanlines of the frame instead of 16.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_offset.png?v=2" width="660" alt="Playfield offset alternate rows left and right true whole playfield">
 
@@ -641,6 +645,8 @@ If the direction is a Fire angle and **Bounce** has just turned the object aroun
 
 **Clear text** — clears the currently displayed message.
 
+**Clear text after [n] frames** — put it after any block that shows text (by name, by ID, scrolling, several lines, one row, typed text): the message is cleared once n frames (1 to 255; 60 is about a second) have passed. It clears whatever text is shown then, so run it again after showing another message to give that one its time.
+
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_clear.png?v=1" width="149" alt="Clear text">
 
 **Scroll text [name]** / **...ID [n]** / **...[free-typed text]** — like "Show," but adds "every [n] frames"/"wait [n] at limits" fields to tune scroll speed/pause. Ignored if the message already fits.
@@ -689,11 +695,15 @@ If the direction is a Fire angle and **Bounce** has just turned the object aroun
 
 ## Sound
 
-**Play sound effect [name] on [channel]** — plays a Sound tab preset on channel 0 or 1.
+**Play sound effect [name] on [channel] [loop]** — plays a Sound tab preset on channel 0 or 1. With **loop** ticked (off by default) the sound starts over every time it ends, until another sound is played on the channel or a **Stop sound on** block ends it. The preset's frequency sweep, frequency envelope, arpeggio and volume envelope all play.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/soundfx_play.png?v=1" width="354" alt="Play sound effect Kick on Ch0">
 
-**Play sound [type] with frequency [n], volume [n] and duration [n] on [channel]** — plays a one-off sound directly, no Sound tab entry needed.
+**Play sound [type] with frequency [n], volume [n] and duration [n] on [channel] [loop]** — plays a one-off sound directly, no Sound tab entry needed. **loop** works as on the block above.
+
+**Stop sound on [channel]** — silences whatever sound is playing on the channel, a loop included. Music on the channel carries on with its next note.
+
+**Set max sound volume to [0-15]** — the loudest volume any sound or music note can play at, on every channel, until it is set again. 15 is no limit; the value can be a variable, so sounds can get quieter while something happens.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/simple_sound_set.png?v=1" width="515" alt="Play sound 0/11 No sound (silent). with frequency 31 , volume 15 and duration 20 on Ch0">
 

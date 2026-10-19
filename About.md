@@ -9,8 +9,8 @@ VCS Game Maker is a visual environment for building Atari 2600 games. Build your
 
 - **Haroldo de Oliveira Pinheiro** — Creator of VCS Game Maker  
   [github.com/haroldo-ok](https://github.com/haroldo-ok)
-- **Nick R. / AbstractPolygon** — Designer/Developer  
-  [abstractpolygon.com](https://abstractpolygon.com)
+- **Nick R. / AbstractPolygon** — Designer/Developer
+[abstractpolygon.com](https://abstractpolygon.com)
 
 ## Supported Kernels/Minikernels
 
