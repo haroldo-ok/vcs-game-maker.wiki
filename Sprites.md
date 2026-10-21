@@ -4,7 +4,7 @@ The Sprites tab defines a single, shared pool of **animations** — named sequen
 
 - See the [Graphic Editor Toolbar](Graphic-Editor-Toolbar) page for a description of graphic editing tool functionality.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/xy-labels.svg?v=3" width="24" height="34" align="top" alt="X,Y labels icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/AbstractPolygon/vcs-game-maker-absply/images/icon-set/xy-labels.svg?v=3" width="24" height="34" align="top" alt="X,Y labels icon">  
 **XY toggle** (**Shift+'**) — shows/hides X,Y coordinate labels on the grid overlay. Only available while the pixel grid itself is on.
 
 - **Quick color palette** — only shown when either player's per-row sprite colors option is enabled (Options tab); saved with the project; pick a color here to paint with it directly in a frame's row-color strip. Shared with the Background tab's quick colors.
@@ -17,10 +17,10 @@ The Sprites tab defines a single, shared pool of **animations** — named sequen
 - **ID** — a permanent number, separate from the name or list position.
 - **Preview scale (1x/2x/4x)** — stretches how wide the frame previews *render* on this tab only, to sanity-check what a NUSIZ-doubled/quadrupled player (the "set width/quantity" block, see below) would actually look like on real hardware. Doesn't touch the sprite's stored pixel data or change anything about the compiled game - purely a display aid.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/delete.svg?v=3" width="24" height="34" align="top" alt="delete icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/delete.svg?v=3" width="24" height="34" align="top" alt="delete icon">  
 **Delete this animation** (or select it and press **Delete**) — asks for confirmation. Only shown when there's more than one animation.
 
-Click the chevron in the top-left corner to collapse an animation down to just its name row. Drag the strip at the top of a card to reorder animations in the list. Putting animations in another order, or deleting one, changes the blocks on the Actions tab that name an animation (set animation to, the animation value block and a plain number given to a Player's Animation or set animation to ID), so they keep the same animation.
+Click the chevron in the top-left corner to collapse an animation down to just its name row. Drag the strip at the top of a card to reorder animations in the list. Putting animations in another order, or deleting one, changes the blocks on the Actions tab that name an animation (set animation to, the animation value block and a plain number given to a Player's Animation or set animation to ID), so they keep the same animation. The same goes for Data table cells set to the Sprite animation format and for the animations the Player cards of a title screen play. The number on an animation's ID badge counts from 0, and is the number those blocks hold. What named a deleted animation is left as it was, since an animation number has no "nothing".
 
 ## Frames
 
@@ -29,13 +29,13 @@ Each animation holds one or more frames, each 8 pixels wide:
 - <a id="frame-duration"></a>**Duration** — how many game frames this pose is shown before advancing to the next one in the animation.
 - The pixel grid itself, resizable in height (up to 128 rows) via the [Graphic Editor Toolbar](Graphic-Editor-Toolbar)'s "Set height" tool. The screen only shows about 96 rows, so a taller sprite can't be seen in full.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
 **Copy this frame's image** / **Paste copied image onto this frame** — copies (or pastes) the pixel data and, if per-row sprite colors are on, the row colors too.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
 **Copy this frame's row colors only** / **Paste copied row colors only** — (only shown with per-row sprite colors enabled) copies just the color strip, leaving the pixel image alone.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/delete.svg?v=3" width="24" height="34" align="top" alt="delete icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/delete.svg?v=3" width="24" height="34" align="top" alt="delete icon">  
 **Delete this frame** (or select it and press **Delete**) — only shown when the animation has more than one frame.
 
 ### Previewing an animation
