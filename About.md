@@ -25,7 +25,7 @@ VCS Game Maker is a visual environment for building Atari 2600 games. Build your
 
 ## Desktop app
 
-The same app also runs as a desktop program, built with Electron for Windows, macOS and Linux. The installers are attached to each release on the [Releases page](https://github.com/AbstractPolygon/vcs-game-maker-absply/releases):
+The same app also runs as a desktop program, built with Electron for Windows, macOS and Linux. The installers are attached to each release on the [Releases page](https://github.com/haroldo-ok/vcs-game-maker/releases):
 
 - **Windows** — a Setup `.exe` installer.
 - **macOS** — a `.dmg` or a `.zip`, each for Apple Silicon (`arm64`) and Intel (`x64`) Macs.

@@ -2,7 +2,7 @@ The collapsible panel on the right side of the app runs your compiled ROM live i
 
 <img width="317" height="392" alt="image" src="images/3a2529bd-6709-4149-a201-a98eaf66b65e.png" />
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/chevron-right.svg?v=3" width="24" height="34" align="top" alt="chevron right icon"> <img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/chevron-left.svg?v=3" width="24" height="34" align="top" alt="chevron left icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/chevron-right.svg?v=3" width="24" height="34" align="top" alt="chevron right icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/chevron-left.svg?v=3" width="24" height="34" align="top" alt="chevron left icon">  
 <a id="resize-emulator-pane"></a>**Show/Hide** (the chevron tab on its edge) — collapses the whole pane to free up more space for the block editor, or brings it back.
 
 - Drag the pane's left edge to resize it.
@@ -10,18 +10,18 @@ The collapsible panel on the right side of the app runs your compiled ROM live i
 
 ## Refresh emulator / Full screen / Screenshot
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/refresh.svg?v=3" width="24" height="34" align="top" alt="refresh icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/refresh.svg?v=3" width="24" height="34" align="top" alt="refresh icon">  
 **Refresh emulator** reloads the whole app page - a fix for the rare case where the emulator preview itself disappears or gets stuck. You'll need to click **Update ROM** again afterward, since reloading the page clears the emulator's currently loaded ROM.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/fullscreen.svg?v=3" width="24" height="34" align="top" alt="fullscreen icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/fullscreen.svg?v=3" width="24" height="34" align="top" alt="fullscreen icon">  
 The **full screen icon** (left of the camera icon) shows the emulator picture full screen. Press Esc to leave.
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/camera-outline.svg?v=3" width="24" height="34" align="top" alt="camera outline icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/camera-outline.svg?v=3" width="24" height="34" align="top" alt="camera outline icon">  
 <a id="screenshot-button"></a>The **camera icon** (left of the keyboard mapping icon) saves what the emulator is showing as a PNG named `screenshot-<date>-<time>.png`. If no ROM has been run yet, it says there is no picture to capture.
 
 ## Keyboard mapping
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/keyboard-outline.svg?v=3" width="24" height="34" align="top" alt="keyboard outline icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/keyboard-outline.svg?v=3" width="24" height="34" align="top" alt="keyboard outline icon">  
 The **keyboard mapping icon** opens the keyboard mapping dialog, where you can rebind which keys drive each player's joystick directions/fire button and Keypad Controller digits. The default keys are listed on the [Hotkeys](Hotkeys#controller-keys) page.
 
 - Click a control, then press the new key on your keyboard to bind it - Escape cancels.
@@ -32,7 +32,7 @@ The **keyboard mapping icon** opens the keyboard mapping dialog, where you can r
 
 ## Emulator settings
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/cog-outline.svg?v=3" width="24" height="34" align="top" alt="cog outline icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/cog-outline.svg?v=3" width="24" height="34" align="top" alt="cog outline icon">  
 The **gear icon** (right of the keyboard mapping icon) opens **Emulator Settings**, kept as an app setting (not in the project file):
 
 - **Emulator** — 6502.ts or gopher2600. Both play Keypad Controllers on either port: with a keypad plugged into a port (switched automatically when your project uses Keypad blocks), the keys bound to its digits are the keypad's buttons.
@@ -50,12 +50,12 @@ With the 6502.ts emulator selected, two more icons sit left of the keyboard mapp
 
 <img width="612" height="445" alt="image" src="https://github.com/user-attachments/assets/574de8bd-717d-4bf8-b64c-7d9e1fcdd0ac" />
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/bug-outline.svg?v=3" width="24" height="34" align="top" alt="bug outline icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/bug-outline.svg?v=3" width="24" height="34" align="top" alt="bug outline icon">  
 <a id="debug-overlay"></a>**Bug icon** — turns the debug overlay on or off. It is blue while on. The overlay sits at the top left of the screen (also in full screen) and shows the registers (PC, A, X, Y, S and the flags), the scanline count and frame number, and how many of the frame's CPU cycles the 6507 actually ran (the rest it spent waiting for the end of a scanline, WSYNC). The busy count is exact with the **Cycle exact** setting only.
 
 <img width="424" height="242" alt="image" src="https://github.com/user-attachments/assets/33df015e-a46b-4742-a36f-0f1344c6bed5" />
 
-&#8203;<img src="https://raw.githubusercontent.com/wiki/NickR-Git/vcs-game-maker-absply/images/icon-set/format-list-checks.svg?v=3" width="24" height="34" align="top" alt="format list checks icon">  
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/format-list-checks.svg?v=3" width="24" height="34" align="top" alt="format list checks icon">  
 **List icon (Debug Info)** — opens a popup to choose which variables the overlay shows as a table of names with their values (decimal, with hex beside it). The list comes from the last build, so click **Update ROM** first. Each section (your variables, the ones blocks require, system ones) has **Select all** and **Select none**; a filter box narrows the list. A variable sharing its slot with a title screen variable shows the same value as it, under the title screen name while the Titlescreen Kernel is running and under the game name the rest of the time.
 
 The chosen variables and the list are saved in the project file and come back when it is opened.
