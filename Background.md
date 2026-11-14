@@ -9,80 +9,248 @@ The Playfield tab (called Background in earlier versions) holds **background gra
 - See the [Graphic Editor Toolbar](Graphic-Editor-Toolbar) page for a description of graphic editing tool functionality.
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/xy-labels.svg?v=3" width="24" height="34" align="top" alt="X,Y labels icon">  
-**XY toggle** (**Shift+'**) — shows/hides X,Y coordinate labels on the grid overlay. Only available while the pixel grid itself is on.
+**XY toggle** (**Shift+'**) — shows/hides X,Y coordinate labels on the grid overlay. Only available while the pixel grid is on.
 
-- **Quick color palette** — only shown when per-row playfield colors are enabled (see below); pick a color here to paint with it directly in a background's row-color strip. The palette is saved with the project and comes back when you open it (a new project starts with an empty one).
+- **Quick color palette** — only shown when per-row playfield colors are enabled; pick a color to paint with in a row-color strip. Saved with the project.
 
 ## Each background
 
 - **Background name** — shown in the "Background" dropdown wherever you select it in your blocks.
 - **ID** (the badge in the card's top-left) — a permanent number, separate from the name or list position.
-- The pixel grid itself — 32 pixels wide, and as many rows tall as the playfield's current resolution: 12 rows by default (11 are visible at once; the 12th is the hidden row that scrolls into view with the playfield scroll blocks), or the Options tab's Superchip RAM "pfres" setting if that's enabled. Backgrounds saved with 11 rows get the extra blank row when opened here.
-- **pfres** (DPC+ kernel only, in the same row as the background name) — how many rows this background has on screen, 1 to 192. Left empty it uses the project's pfres from the Options tab. Every background can have a different row count: the playfield scroll, box, collision and sprite blocks all follow the background currently showing, and the card's aspect ratio follows its row count.
-- **pf color rows** and **bg color rows** (DPC+ kernel only, in the same row as the name, shown when per-row playfield colors and per-row background colors are on) — how many rows of colors the playfield colors and the background colors have, spread over the height of the picture. Left empty they are the number of rows of the picture. The two color strips have that many swatches, so a picture of 24 rows can have 96 rows of colors: the kernel colors every scanline separately. They work without the columns toggle below.
-- **Columns toggle** (DPC+ kernel only, in the card's top-right corner) — gives each of the four playfield columns (8 pixels wide: pixels 0-7, 8-15, 16-23 and 24-31) a separate number of rows: the pfres field is replaced by four fields, one over each playfield column, and the canvas shows the four columns side by side, each one filling the full height of the screen. The color strips are shared by all four. The playfield blocks follow the columns: pixels are read and set in the rows of the playfield column the pixel is in, the Jump and collision blocks and Playfield offset use the rows of each column (up and down turn each column round in its rows), and a scroll moves every column the same number of lines, each going round after its rows. Convert blocks take an optional **column** (an X from 0 to 31) to say which playfield column's rows to use. Turning the toggle off gives all four the same rows again.
+- The pixel grid itself — 32 pixels wide, and as many rows tall as the playfield's current resolution (12 by default, 11 visible).
+- **pfres** (DPC+ kernel only, in the same row as the background name) — how many rows this background has on screen, 1 to 192. Left empty it uses the project's pfres from the Options tab.
+- **pf color rows** and **bg color rows** (DPC+ kernel only, shown when per-row playfield and background colors are on) — how many rows of colors the strips have, spread over the picture. Left empty it matches the picture's rows.
+- **Columns toggle** (DPC+ kernel only, in the card's top-right corner) — gives each of the four playfield columns (8 pixels wide) a separate number of rows. Turning it off gives all four the same rows again.
 
-<a id="reorder-backgrounds"></a>Click the chevron in the top-left corner to collapse a background card. Drag the strip at the top of a card to reorder backgrounds in the list. After a reorder, a delete or a copy the backgrounds are renumbered 1, 2, 3... by their new position, and everything that referred to one by its ID is updated to the new ID (what named a deleted background is set to nothing): **Playfield** select blocks, the **Playfield** value block, a plain number plugged straight into **Playfield set to**, and Data table cells set to the Background format. A background number held in a variable or worked out by a calculation can't be followed, so check blocks that use one.
+<a id="reorder-backgrounds"></a>Click the chevron in the top-left corner to collapse a background card. Drag the strip at the top of a card to reorder backgrounds; they are renumbered and blocks that use their IDs are updated, except background numbers held in a variable or calculation.
 
 ### Card toolbar
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
-**Copy this background's image** / **Paste copied image onto this background** — copies (or pastes) the pixel data and, if per-row colors are on, the row colors too.
+**Copy this background's image** / **Paste copied image onto this background** — copies or pastes the pixel data and, if per-row colors are on, the row colors too.
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-copy.svg?v=3" width="24" height="34" align="top" alt="content copy icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-paste.svg?v=3" width="24" height="34" align="top" alt="content paste icon">  
-**Copy this background's row colors only** / **Paste copied row colors only** — (only shown with per-row playfield colors enabled) copies just the color strip, leaving the pixel image alone. Pasting also sets the number of color rows (**pf color rows** or **bg color rows**) the copied colors were made for. There are two pairs: the buttons marked **P** copy and paste the playfield row colors, the buttons marked **B** the background row colors.
+**Copy this background's row colors only** / **Paste copied row colors only** — (only shown with per-row playfield colors enabled) copies just the color strip. The **P** buttons handle playfield row colors, the **B** buttons background row colors.
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/delete.svg?v=3" width="24" height="34" align="top" alt="delete icon">  
-**Delete this background** (or select it and press **Delete**) — asks for confirmation, then removes it. Only shown when there's more than one background in the project.
+**Delete this background** (or select it and press **Delete**) — asks for confirmation, then removes it. Only shown when there's more than one background.
 
-<a id="preview-background"></a>The **Play** button on a background card (left of the delete button) previews just that background in the emulator, without building or changing your ROM. The background's name is shown on the first line of the Text Minikernel.
+<a id="preview-background"></a>The **Play** button on a background card (left of the delete button) previews just that background in the emulator without changing your ROM.
 
 ## Tiles
 
-With **Keep backgrounds as tiles** on (Options tab), the Playfield tab has a **Tiles (beta 0.5)** section above the backgrounds. A tile is a piece of a playfield column (8 pixels wide) a number of rows tall; a background kept as tiles is a map of tile numbers, and a tile used many times is in the ROM once.
+With **Keep backgrounds as tiles** on (Options tab), the Playfield tab has a **Tiles (beta 0.5)** section above the backgrounds. A tile is a piece of a playfield column (8 pixels wide) a number of rows tall; a tile used many times is in the ROM once.
 
-- **Playfield to tiles** — makes the tiles from the backgrounds and converts the backgrounds to them in one step. A popup asks for the **Tile width** (8, 16 or 32 pixels), the **Height** (Best, the height that takes the fewest bytes, or 1 to 127 rows) and **Replace existing tiles**. On DPC+ a pattern and its mirror image are one tile, flipped.
-- **Back to pixels** — keeps the backgrounds as pixels again (they look the same), and asks whether to delete the tiles.
-- **Stamp** (in the toolbar) — select a tile and click a background card to put it in a cell; **Flip** (**X**) stamps it flipped left to right. A background converted to tiles shows each cell's tile number, and drawing in a cell changes its tile everywhere it is used.
-- **Set height** (**H**) on a tile sets the rows of every tile. The tiles have a separate zoom: below 100% they are a sheet with no cards.
+- **Playfield to tiles** — makes tiles from the backgrounds and converts them in one step. Choose the **Tile width** (8, 16 or 32 pixels), the **Height** (Best, or 1 to 127 rows) and **Replace existing tiles**.
+- **Back to pixels** — keeps the backgrounds as pixels again, and asks whether to delete the tiles.
+- **Stamp** (in the toolbar) — select a tile and click a background card to put it in a cell; **Flip** (**X**) stamps it flipped left to right.
+- **Set height** (**H**) on a tile sets the rows of every tile.
 
-The tiles are numbered in the order shown, for the **Set playfield tile** block. Tiles nothing can place are left out of the ROM. On DPC+ the build keeps tiles only when they take fewer bytes than the rows (with their part of the coprocessor's program); **Keep backgrounds as runs** may be chosen instead when it is smaller still.
+The tiles are numbered in the order shown, for the **Set playfield tile** block. Tiles nothing can place are left out of the ROM. On DPC+ the build keeps tiles only when they take fewer bytes than the rows.
 
 ## Per-row playfield colors
 
-If the Options tab's "per-row playfield colors" (pfcolors) setting is enabled, each background gets its color strip alongside the pixel grid, one color per row. Use the quick color palette above the list to pick a color, then click a row's swatch to apply it, or click-and-drag across rows to paint several at once. The Eraser tool sets a row's color back to white. Turning this option off doesn't delete any colors already picked, they're kept in case pfcolors is turned back on later. On DPC+, **Enable per-row background colors** (Options tab) adds a second strip on the right for the color behind the playfield pixels on each row; rows nobody colored are black, so the pixels are easy to see, and the Eraser and **Clear** put those rows back to black. **Clear** resets both the pixels and the row colors back to their defaults.
+If the Options tab's "per-row playfield colors" (pfcolors) setting is enabled, each background gets a color strip beside the pixel grid, one color per row. Pick a color in the quick palette, then click or drag across rows to apply it; the Eraser sets a row back to white. On DPC+, **Enable per-row background colors** adds a second strip for the color behind the pixels. **Clear** resets both the pixels and the row colors.
 
 ## Using backgrounds from your blocks
 
-<a id="unused-backgrounds"></a>A background that no block ever switches to is left out of the ROM, so unused ones cost nothing. The first background always stays, because the game starts on it. Every background stays when one is picked from a variable or another calculated value, since any of them could be chosen. A **Playfield** block inside a disabled event or block doesn't count as a use.
+On the Actions tab, the **Playfield** category has these blocks:
 
-On the Actions tab, the Background category has blocks for:
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_select.png?v=3" width="263" alt="Playfield Title-Screen">
 
-- **Playfield** / **Playfield set to [name]** — read or select which background is currently shown, picked from a dropdown of names.
-- **Playfield set [Background/Playfield] color to [color]** / **Get [Background/Playfield] color** — set or read the background or playfield color directly.
-- **Fade [Background/Playfield] color to [color] over [n] frames** — starts fading that color toward the given target, same hue, brightness automatically climbing or dropping from wherever it currently is. Only needs to be triggered once - the fade keeps running by itself every frame afterward, even from inside an "if" block that only briefly becomes true, until it reaches the target and stops.
-- **Fade playfield rows from [color] up/down to playfield colors over [n] frames** — starts every playfield row at the brightness of the chosen color (pick it with the color picker block) and fades each one up or down to its row color from the editor, in four steps over roughly this many frames. Needs per-row playfield colors turned on (Options tab). Only needs to be triggered once; switching backgrounds cancels it.
-- **When [Background/Playfield] color has finished fading** — runs the connected blocks once, the moment a matching fade reaches its target color.
-- **Is [Background/Playfield] color fade active?** — true from the moment a matching fade triggers until it reaches its target, false otherwise.
-- **Playfield get pixel at X [x] and Y [y]** — reads a single playfield pixel (usable in an "if" statement).
-- <a id="background-area-clear"></a>**Playfield area from X [x1] Y [y1] to X [x2] Y [y2] is clear** — true when every playfield pixel in the rectangle between the two corners is off, for example to see whether all the bricks in a block have been cleared. X is the column (0-31) and Y the row, the same numbers as **Playfield get pixel**. The corners can be given in either order, and any part of the rectangle outside the playfield is ignored. It reads the pixels one by one (and stops at the first lit one), so a big area takes a while: use it now and then, such as when a brick is cleared, not on every frame. It uses one variable and can't be used inside a custom function.
-- **Playfield [Set/Clear/Flip] pixel at X [x] and Y [y]** — changes a single playfield pixel.
-- **Playfield [Set/Clear/Flip] [Horizontally/Vertically] [n] pixels at X [x] and Y [y]** — draws a horizontal or vertical line of pixels.
-- **Playfield [Set/Clear/Flip] line from X [x1] Y [y1] to X [x2] Y [y2]** — draws a straight line of any angle between two playfield points, unlike the Horizontally/Vertically line block above, which only draws straight up/down or left/right.
-- <a id="convert-playfield-sprite"></a>**Convert playfield [X/Y] [n] to [single-wide sprite/double/quad-wide sprite]** / **Convert [single-wide sprite/double/quad-wide sprite] [X/Y] [n] to playfield** — converts between a playfield pixel column (0-31) or row and the matching Player/Missile/Ball X or Y coordinate, and back. With DPC+ and playfield columns that have different rows, plug an X (0-31) into the **column** socket to say which playfield column's rows the conversion uses (left empty it is the first column).
-- <a id="find-playfield-pixel"></a>**Find playfield pixel [sprite] collided with, moving in direction [n]** / **Playfield collision column** / **Playfield collision row** — finds the exact playfield pixel a Player, Missile or Ball just collided with, so you can read or change it (for example clear it to break a wall). See the [Actions page](Actions) for how the direction value works.
-- **Playfield clear all pixels** — turns off every playfield pixel at once.
-- **Playfield rainbow colors, offset [n]** / **Stop playfield rainbow colors** — gives every playfield row a different, shimmering color (read from raw ROM bytes), and puts the rows back to the row colors of the loaded background. Needs **Playfield row colors** turned on in Options. See the [Actions page](Actions) for the details.
-- **Playfield height (rows)** — reads the playfield's current vertical resolution (11 by default, or the Superchip pfres setting).
-- <a id="background-scroll"></a>**Playfield scroll [direction]** with two checkboxes, **stop at top/bottom edge** and **scroll playfield colors** — scrolls the whole playfield left, right, up, down, or up/down by 2 pixels at once. Down moves the background down and Up moves it up, whatever the background's height.
-  - **Scroll playfield colors** (off by default, needs per-row playfield colors turned on in the Options tab) moves each row's color along with its pixels for the up/down directions. Without it the colors stay where they are on the screen and the pixels slide past them. Tick it on every scroll block of the project that should move the colors. It works with Superchip RAM on or off, in bankswitched ROMs, and for backgrounds of any height. It uses two variables, plus 256 bytes of ROM in the kernel's bank for every 16 rows of a background (at least one page per background), and the **Fade playfield rows** block doesn't combine with it.
-  - A background can be taller than the screen (use the toolbar's Set height, up to 64 rows). Scrolling up/down then moves through its full height, loading each new row in as it appears. With **Stop at edge** checked it stops cleanly on the first/last row (Down stops at the top, Up at the bottom); without it, it wraps around so the first row follows the last.
-  - A project only pays for position tracking when it needs it (a Stop-at-edge scroll block, the scroll position getter, or a sprite following the scroll); a project with a tall background always does.
-- **Playfield scroll colors [direction]** with **stop at top/bottom edge** — scrolls only the row colors and leaves the playfield pixels alone, so it works without scrolling the playfield. Needs per-row playfield colors turned on in the Options tab. The standard kernel moves the colors a whole playfield row per block; DPC+ moves them by scanline.
-- **Playfield offset [alternate rows left and right / alternate rows right and left / all left / all right / all up / all down] [whole playfield]** — moves the pixels of the playfield by one pixel in the chosen direction each time it runs, wrapping round, so the holes in a wall drift along (the shield in Yars' Revenge). A pixel that leaves the end of a row carries on at the start of the next row, and one that leaves the last row comes back on the first; all up and all down wrap the top and the bottom. Alternate rows left and right moves one row left, the next right and so on, so the pixels run along the rows like a belt; alternate rows right and left starts the other way round (the first row goes right, the next left). Untick **whole playfield** to move just an area: **from X [column] Y [row]** to **X [column] Y [row]** (the columns are any of the playfield's columns 0 to 31 and the rows are counted from 0 like Playfield get pixel; the four numbers can be variables or any math block, and a pixel that leaves one edge of the area goes in at the other edge of the next row). Run it every few frames for a slower drift. Only pixels move; per-row colors stay where they are. It works with the standard kernel (with or without Superchip RAM) and DPC+. With DPC+ the coprocessor does the work, for any area and any direction: a 2 row alternate offset every 4 frames costs about 4 scanlines of the frame instead of 16.
-- **Playfield transition to [background] scrolling [Up/Down]** — scrolls another background in a row at a time with the Playfield scroll blocks, instead of swapping to it; see [the Actions tab](Actions#playfield) for the details.
-- **Set playfield scroll to row [n]** — starts (or jumps) the scroll at row n of a background taller than the screen: 0 is the top (the default), so with a 64-row background and an 11-row screen, 32 shows rows 32 to 42. A row past the last scrollable one is clamped to it. It works whether it comes before or after a "Set background" block in the same event, and it does nothing for a background that isn't taller than the screen. Sprites that follow the scroll aren't moved.
-- **When playfield scroll reaches the [Top/Bottom]** — runs the blocks inside once each time Up/Down scrolling moves the view onto the top or bottom row. Jumping there with "Set background scroll to row", or switching backgrounds, doesn't count.
-- **Draw screen** — batari Basic's "drawscreen" - renders the current frame. Every project needs one of these in its main loop.
+**Playfield [name]** (statement form) — sets the displayed background directly.
 
-See the [Actions tab's Playfield category](Actions#playfield) for every Playfield block: selecting/setting the current background, reading/setting/fading the background or playfield color, reading/changing individual pixels or drawing lines, converting between playfield and sprite coordinates, clearing the playfield, scrolling, reading the playfield's row count, and Draw screen.
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fill_area_centered.png?v=1" width="1000" alt="Playfield Set area centered at X 16 Y 10 width 6 height 4 padding 0">
+
+Parts of the rectangle outside the playfield are ignored. It can't be used inside a custom function.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_get_resolution.png?v=2" width="272" alt="Playfield height (rows)">
+
+**Playfield height (rows)** — the playfield's row count (Superchip pfres if enabled, otherwise 11).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_set_dpc_plus_row_height.png?v=1" width="433" alt="Set playfield row height to 2 scanlines">
+
+**Set playfield row height to [n] scanlines** — DPC+ only: sets how many scanlines tall each playfield row is; run it once at the start.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_clear.png?v=2" width="290" alt="Playfield clear all pixels">
+
+**Playfield clear all pixels** — turns off every playfield pixel at once.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/draw_screen.png?v=1" width="129" alt="Draw screen">
+
+<a id="draw-screen"></a>**Draw screen** — batari Basic's "drawscreen."
+
+---
+
+### Behaviors
+
+---
+
+#### Fade
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fade_rows_from.png?v=2" width="892" alt="Fade Playfield rows from color ( Color ) up/down to row colors over 30 frames">
+
+**Fade [Playfield/Background] rows from [color] up/down to row colors over [n] frames** — fades each row from the chosen color to its row color over about n frames; needs per-row colors enabled.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fade_to.png?v=2" width="646" alt="Fade Background color to ( Color ) over 30 frames">
+
+**Fade [Background/Playfield] color to [color] over [n] frames** — fades that color toward a target over about n frames; trigger once.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fade_finished.png?v=2" width="470" alt="When Background color has finished fading ?">
+
+**When [Background/Playfield] color has finished fading** — runs once when a matching fade reaches its target.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fade_active.png?v=2" width="399" alt="Is Background color fade active?">
+
+**Is [Background/Playfield] color fade active?** — true while a fade is in progress.
+
+---
+
+#### Offset
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_offset.png?v=2" width="660" alt="Playfield offset alternate rows left and right true whole playfield">
+
+**Playfield offset [alternate rows left and right / alternate rows right and left / all left / all right / all up / all down] [whole playfield]** — shifts playfield pixels one pixel per run in the chosen direction, wrapping around; untick whole playfield to limit it to an area. Standard kernel and DPC+.
+
+---
+
+#### Scroll
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_transition.png?v=1" width="512" alt="Playfield transition to background scrolling Up">
+
+**Playfield transition to [background] scrolling [Up/Down]** — starts scrolling another background in over the current one; Playfield scroll blocks moving the same way bring it in row by row. Standard kernel only.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll.png?v=2" width="1011" alt="Playfield scroll ↑ Up false stop at top/bottom edge false scroll playfield colors false scroll background colors">
+
+**Playfield scroll [direction]** — scrolls the background left, right, up, down, or up/down by 2 pixels; up/down can stop at the edge or wrap.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_colors.png?v=2" width="950" alt="Playfield scroll colors ↑ Up false stop at top/bottom edge true playfield colors true background colors">
+
+**Playfield scroll colors [direction]** — scrolls only the playfield row colors, leaving the pixels in place; needs per-row playfield colors.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_position.png?v=2" width="289" alt="Playfield scroll position">
+
+**Playfield scroll position** — how many rows Up/Down scrolling has moved the shown background from its top row (0 = top).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_set_row.png?v=2" width="344" alt="Set playfield scroll to row 0">
+
+**Set playfield scroll to row [n]** — starts or jumps the scroll at row n of a background taller than the screen (0 = top, clamped to the last scrollable row).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_reset.png?v=3" width="255" alt="Reset playfield scroll">
+
+**Reset playfield scroll** — moves the scroll back to the top row, the same as Set playfield scroll to row 0.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_scroll_edge_reached.png?v=2" width="431" alt="When playfield scroll reaches the Bottom ?">
+
+**When playfield scroll reaches the [Top/Bottom]** — runs its blocks once each time Up/Down scrolling lands on the top or bottom row.
+
+---
+
+### Collision
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_collision_pixel_direction.png?v=2" width="719" alt="Find playfield pixel Missile 0 collided with moving in direction 2">
+
+**Find playfield pixel [Player 0/1, Missile 0/1, Ball] collided with, moving in direction [n]** — finds which playfield pixel a sprite just hit; use it right after a collision check, then read the column (0-31) and row blocks.
+
+The direction is 0-7 clockwise from Up (0 Up, 2 Right, 4 Down, 6 Left); 255 means no direction.
+
+It checks the cells the sprite touches, then the neighboring ones, and keeps the first lit pixel.
+
+Combine it with **Playfield [Set/Clear/Flip] pixel** to, for example, shoot holes in a wall.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_collision_pixel_column.png?v=2" width="298" alt="Playfield collision column">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_collision_pixel_row.png?v=2" width="272" alt="Playfield collision row">
+
+**Playfield collision column** / **Playfield collision row** — the pixel found by the last "Find playfield pixel" block that ran. Only meaningful right after it runs in the same frame.
+
+---
+
+### Utility
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_area_clear.png?v=2" width="596" alt="Playfield area from X 0 Y 0 to X 3 Y 3 is clear">
+
+**Playfield area from X [x1] Y [y1] to X [x2] Y [y2] is clear** — true when every playfield pixel in the rectangle is off; slow for big areas, and can't be used inside a custom function.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_set.png?v=3" width="453" alt="Playfield set to ( Playfield Title-Screen)">
+
+**Playfield set to [selection]** — updates the currently displayed background.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_set_select.png?v=3" width="255" alt="Playfield Title-Screen">
+
+**Playfield [name]** — looks up a background by name and reports its number, for "Background set to."
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_set_color.png?v=2" width="445" alt="Playfield set Background color to 20">
+
+**Playfield set [Background/Playfield] color to [color]** — sets the background or playfield color.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_get_color.png?v=2" width="294" alt="Get Background color">
+
+**Get [Background/Playfield] color** — reads the current background or playfield color.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_get_pixel.png?v=2" width="424" alt="Playfield get pixel at X 0 and Y 1">
+
+**Playfield get pixel at X [x] and Y [y]** — reads a single playfield pixel (if-statement only).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_pixel_to_sprite.png?v=3" width="607" alt="Convert playfield X 0 to single-wide sprite">
+
+**Convert playfield [X/Y] [n] to [single-wide sprite/double/quad-wide sprite]** — converts a playfield column/row to the matching sprite coordinate; the optional column socket (0-31) picks the column for DPC+ Y conversions.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_sprite_to_pixel.png?v=3" width="605" alt="Convert single-wide sprite X 0 to playfield">
+
+**Convert [single-wide sprite/double/quad-wide sprite] [X/Y] [n] to playfield** — converts a sprite coordinate to the matching playfield column/row.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/sprite_priority_set.png?v=1" width="510" alt="Sprite priority Sprites above playfield (default)">
+
+**Sprite priority [Sprites above playfield / Playfield above sprites]** — whether the playfield/ball draw in front of or behind sprites.
+
+---
+
+#### Draw
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fill_circle.png?v=3" width="875" alt="Playfield Set circle at X 16 Y 5 radius 4 padding the same on all sides 0 left 0 right 0 top 0 bottom 0">
+
+**Playfield [Set / Clear / Flip] circle at X [x] Y [y] radius [r] padding [the same on all sides / separate for each side]** — sets, clears or flips playfield pixels within the radius (up to 15) of the center; padding leaves edge columns and rows alone.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_fill_area.png?v=4" width="603" alt="Playfield Set area from X 0 Y 0 to X 3 Y 3">
+
+**Playfield [Set / Clear / Flip] area [from / centered at] ...** — sets, clears or flips every playfield pixel in a rectangle, given in one of two ways:
+
+- **from** X [x1] Y [y1] **to** X [x2] Y [y2] — the rectangle between two corners.
+- **centered at** X [x] Y [y] **width** [w] **height** [h] — a rectangle of that size around the point; **padding** leaves edge columns and rows alone.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_change_pixel.png?v=2" width="457" alt="Playfield Set pixel at X 0 and Y 1">
+
+**Playfield [Set/Clear/Flip] pixel at X [x] and Y [y]** — changes a single playfield pixel.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_draw_line.png?v=2" width="584" alt="Playfield Set line from X 0 Y 0 to X 4 Y 4">
+
+**Playfield [Set/Clear/Flip] line from X [x1] Y [y1] to X [x2] Y [y2]** — draws a straight line at any angle between two points.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_change_hv_line.png?v=2" width="653" alt="Playfield Horizontally Set 4 pixels at X 0 and Y 1">
+
+**Playfield [Set/Clear/Flip] [Horizontally/Vertically] [n] pixels at X [x] and Y [y]** — draws a horizontal or vertical line of pixels.
+
+---
+
+#### Tile
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_tile_set.png?v=1" width="550" alt="Set playfield tile at column 0 row 0 to tile 0">
+
+**Set playfield tile at column [n] row [n] to tile [n]** — puts a tile in the playfield (column 0 to 3); needs **Keep backgrounds as tiles** on.
+
+---
+
+### VFX
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/screen_shake.png?v=1" width="319" alt="Shake screen for 20 frames">
+
+**Shake screen for [n] frames** — shakes the screen up and down by one scanline for n frames (at most 127); trigger once.
+
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_rainbow_colors.png?v=3" width="649" alt="Playfield rainbow colors, offset 0">
+
+**Playfield rainbow colors, offset [n]** — gives every playfield row a different color; needs **Playfield row colors** on in Options.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/background_rainbow_colors_stop.png?v=2" width="317" alt="Stop playfield rainbow colors">
+
+**Stop playfield rainbow colors** — stops the rainbow and restores the background's row colors.

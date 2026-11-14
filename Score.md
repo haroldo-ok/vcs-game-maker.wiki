@@ -6,19 +6,19 @@ The Score tab controls the standard six-digit score display: which font it uses 
 
 - **Primary score font** — a dropdown of built-in presets (Default and the named fonts 21stcentury, alarmclock, handwritten, interrupted, retroputer, whimsey and tiny), plus:
   - **Default** — the built-in font.
-  - **Squish (compact - shrinks the score row)** — a fixed, built-in compact font that shrinks the score row to make room for the Text Minikernel's text lines underneath it. Offered even if you're not using the Text Minikernel.
-  - **Custom (drawn below)** / **Squish Custom (compact - drawn below)** — draw custom digits using the pixel grids that appear below. Squish Custom starts from Squish's compact digit shapes and uses a shorter (5-row instead of 8-row) grid, since Squish never reads the top 3 rows at runtime.
+  - **Squish (compact - shrinks the score row)** — a built-in compact font that shrinks the score row to make room for Text Minikernel lines.
+  - **Custom (drawn below)** / **Squish Custom (compact - drawn below)** — draw custom digits in the grids below; Squish Custom uses a shorter 5-row grid.
 
-Every font can be redrawn in the digit-drawing editors below; what you draw is kept for the selected font only (the dropdown marks it "(edited)"), and the reset button brings back its original digits.
+Every font can be redrawn below; edits are kept per font (marked "(edited)") and the reset button restores the original.
 
-- <a id="secondary-score-font"></a>**Secondary score font** — a second font the score can switch to while the game runs. **None** (the default) uses only the primary font; otherwise pick **Default**, one of the named fonts, or **Custom**. The **Score set font to [primary/secondary]** block on the Actions tab switches the score digits to the chosen font at once (it does nothing without a secondary font), for example to show a bonus round or a power-up in another style.
-  - The secondary font has the ten digits only, and the two fonts share one page of ROM, so adding it costs very little.
-  - With a secondary font chosen, the **Edit primary / Edit secondary** buttons appear above the digit editors to pick which of the two fonts you are drawing, and **Use extra glyphs (10-15)** is turned off.
+- <a id="secondary-score-font"></a>**Secondary score font** — a second font the **Score set font to [primary/secondary]** block can switch to at runtime. **None** is the default.
+  - The secondary font has the ten digits only and costs very little ROM.
+  - With one chosen, **Edit primary / Edit secondary** buttons pick which font you draw, and **Use extra glyphs (10-15)** is turned off.
   - Not available with the Squish fonts or the DPC+ kernel (the dropdown is disabled).
 
-- **Score background color** — the score row's background color, independent of the playfield. Click "Use background color" to instead always track the live background color, including any runtime changes from a "Background: set color" block, rather than a fixed color. Only takes effect when the Text Minikernel is in use elsewhere in the project (e.g. a "Show text" block) - the standard score bar's background is otherwise fixed at compile time regardless of this setting. With the DPC+ kernel the setting always takes effect, and a "Score set background color" block changes it while the game runs.
-- **Add score padding** (Custom/Squish Custom only) — 0, 1, or 2 extra scanlines of the score row's background color, drawn right after the score digits finish and before whatever draws next.
-- <a id="five-score-digits"></a>**5 score digits** — a switch next to the score fade option. On, the score shows five digits instead of six: the leftmost digit is left out (so scores up to 99999 show in full) and the five that remain are centered. It applies to the standard kernel, the DPC+ kernel and the Text Minikernel's score digits. On DPC+ the digits sit a few pixels left of the standard kernel's.
+- **Score background color** — the score row's background color; "Use background color" makes it track the live background. On the standard kernel it only takes effect when the Text Minikernel is in use; on DPC+ it always does.
+- **Add score padding** (Custom/Squish Custom only) — 0, 1 or 2 extra scanlines of background color after the digits.
+- <a id="five-score-digits"></a>**5 score digits** — shows five digits instead of six (scores up to 99999), centered. Applies to the standard kernel, DPC+ and the Text Minikernel.
 
 ## Drawing custom digits
 
@@ -26,31 +26,93 @@ The digit editors (Custom and Squish Custom show them at once; the other fonts s
 
 <img alt="image" src="images/646384f2-c775-4fbf-93d4-4884b44dd521.png" width="800" />
 
-- <a id="extra-glyphs"></a>**Use extra glyphs (10-15)** — adds 6 more drawable glyph slots beyond the ten decimal digits. Costs 48 extra bytes of ROM space.
-- Each digit has a pixel grid (8 pixels wide). See the [Graphic Editor Toolbar](https://github.com/haroldo-ok/vcs-game-maker/wiki/Graphic-Editor-Toolbar) page for a description of graphic editing tool functionality.
+- <a id="extra-glyphs"></a>**Use extra glyphs (10-15)** — adds 6 drawable glyph slots beyond the ten digits, costing 48 bytes of ROM.
+- Each digit has an 8-pixel-wide pixel grid; the tools are described on the [Graphic Editor Toolbar](https://github.com/haroldo-ok/vcs-game-maker/wiki/Graphic-Editor-Toolbar) page.
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/restore.svg?v=3" width="24" height="34" align="top" alt="restore icon">  
-**Reset to default digits** — replaces all ten (or sixteen, with extra glyphs enabled) digits with the built-in default font's shapes, as a starting point to edit from.
+**Reset to default digits** — replaces all digits with the default font's shapes.
 
 ## Using the score from your blocks
 
-On the Actions tab, the Score category has blocks for reading and changing the score, its color, and the two optional playfield score bars:
+On the Actions tab, the **Score** category has these blocks:
 
-- **Score** / **Score set to [n]** / **Score change by [n]** — read, set, or add to the six-digit score.
-- <a id="score-digit-blocks"></a>**Score digit [1-6]** / **Score digit [1-6] set to [n]** / **Score digit [1-6] change by [n]** — read, set, or change a single digit directly (counting from the left), without affecting the others. Values 0-9 only - setting/changing a digit doesn't wrap or carry into its neighbor.
-- **Score color** / **Score set color to [color]** / **Score change color by [n]** — read, set, or change the score's color.
-- **Fade Score color to [color] over [n] frames** — starts fading the score's color toward the given color, same hue as the target, brightness automatically climbing or dropping from wherever it currently is. Only needs to be triggered once - the fade keeps running by itself every frame afterward, even from inside an "if" block that only briefly becomes true, until it reaches the target and stops.
-- **When Score color has finished fading** — runs the connected blocks once, the moment a matching fade reaches its target color. Does nothing if no matching fade ever runs anywhere in the project.
-- **Score set background color to [color]** — updates the score row's background color at runtime. Only takes effect when the Text Minikernel is in use elsewhere in the project - see the Score background color setting above for the same restriction.
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_get.png?v=1" width="113" alt="Score">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_set.png?v=1" width="204" alt="Score set to 1">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_change.png?v=1" width="230" alt="Score change by 1">
 
-### Score bars
+**Score** / **Score set to [n]** / **Score change by [n]** — reads, sets, or adds to the six-digit score.
 
-Two independent playfield score bars ("1" and "2"), colored using the score's color:
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_color_get.png?v=1" width="195" alt="Score color">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_color_set.png?v=1" width="404" alt="Score set color to ( Color )">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_color_change.png?v=1" width="312" alt="Score change color by 1">
 
-<img alt="image" src="images/d87e9349-941d-425b-9e0d-c0998fa69082.png" width="721" />
+**Score color** / **Score set color to [color]** / **Score change color by [n]** — reads, sets, or changes the score's color.
 
-- **Score Bar [1/2]** / **Score Bar [1/2] set to [n]** / **Score Bar [1/2] change by [n]** — read, set, or change a bar's raw binary pattern directly (`%00000000` to `%11111111` - each 1 bit lights a pixel of the bar). Setting or changing a bar enables it.
-- **Score Bar [1/2] set health to [0-8]** / **Score Bar [1/2] change health by [n]** — treats the bar as a health bar: a solid block of the given width, growing outward from the score (0 = empty, 8 = full). A literal negative change shrinks it; a variable amount can only grow it, since the bar has no separate stored "current value" to read a sign from.
-- **Score Bar [1/2] set lives to [0-4]** / **Score Bar [1/2] change lives by [n]** — treats the bar as a lives indicator: evenly spaced dots, growing outward from the score. Same negative-literal-only-shrinks rule as health above.
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_line_hue_set.png?v=1" width="501" alt="Score line colors: set hue to">
 
-See the [Actions tab's Score category](Actions#score) for every Score block: reading/setting/changing the score, its color, and a single digit, fading the score's color, setting its runtime-only background color, and the two optional playfield score bars.
+**Score line colors: set hue to [color]** — DPC+ only: changes the hue of the score lines while keeping their brightness.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bk_color_set.png?v=1" width="501" alt="Score set background color to ( Color )">
+
+**Score set background color to [color]** — sets the score row background color (Text Minikernel only).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_digit_get.png?v=1" width="202" alt="Score digit 1">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_digit_set.png?v=1" width="293" alt="Score digit 1 set to 0">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_digit_change.png?v=1" width="320" alt="Score digit 1 change by 1">
+
+**Score digit [1-6]** / **...set to [n]** / **...change by [n]** — reads, sets, or changes one digit (0-9), left to right.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_font_set.png?v=1" width="299" alt="Score set font to primary">
+
+**Score set font to [primary/secondary]** — switches the score digits to the primary or secondary font; does nothing without a secondary font.
+
+
+---
+
+### Behaviors
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_fade_to.png?v=1" width="583" alt="Fade Score color to ( Color ) over 30 frames">
+
+**Fade Score color to [color] over [n] frames** — fades the score color to the target over about n frames.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_flash.png?v=1" width="780" alt="Flash Score digits color to every 8 frames, 4 times">
+
+**Flash Score [digits / bars / digits and bars] color to [color] every [n] frames, [n] times** — flashes the score in the given color, then restores its original color.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_fade_finished.png?v=1" width="407" alt="When Score color has finished fading ?">
+
+**When Score color has finished fading** — runs once when a score fade reaches its target.
+
+---
+
+### Utility
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_get.png?v=1" width="184" alt="Score Bar 1">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_set.png?v=1" width="293" alt="Score Bar 1 set to 255">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_change.png?v=1" width="302" alt="Score Bar 1 change by 1">
+
+**Score Bar [1/2]** / **...set to [n]** / **...change by [n]** — reads, sets, or changes a playfield score bar's binary pattern (`%00000000`-`%11111111`).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_units.png?v=1" width="238" alt="Score Bar 1 units">
+
+**Score Bar [1/2] units** — the number of bits set in the bar pattern (0 to 8).
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_change_health.png?v=1" width="364" alt="Score Bar 1 change health by 1">
+
+**Score Bar [1/2] change health by [n]** — grows/shrinks a health-style bar.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_change_lives.png?v=1" width="355" alt="Score Bar 1 change lives by 1">
+
+**Score Bar [1/2] change lives by [n]** — adds/removes dots from a lives-style bar.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_color_set.png?v=1" width="457" alt="Score bars: set color to">
+
+**Score bars: set color to [color]** — gives the score bars one flat color instead of the score color.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_set_health.png?v=1" width="399" alt="Score Bar 1 set health to 8 (0-8)">
+
+**Score Bar [1/2] set health to [0-8]** — fills a bar with a solid block of the given width.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_bar_set_lives.png?v=1" width="391" alt="Score Bar 1 set lives to 3 (0-4)">
+
+**Score Bar [1/2] set lives to [0-4]** — fills a bar with evenly spaced dots.
