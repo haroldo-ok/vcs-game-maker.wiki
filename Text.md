@@ -22,10 +22,15 @@ Click the **+** button in the bottom-right corner to add a new message. Each car
 - **ID** (the badge in the card's top-left) — the message's number, its position in the list (1 = first), used by the "Show text ID"/"Scroll text ID" blocks. Reordering, deleting or copying renumbers messages and references follow.
 - <a id="message-text"></a>**Text** — the message, up to 240 characters; Enter starts a new line. Use the "Scroll text" blocks to scroll a message longer than the display.
 
+A project's messages together can be more than 256 characters: the game then keeps them in pages of 256 bytes, 15 one-line messages a page, up to 12 pages (about 180 one-line messages). No variable is added and every page draws in the same time. A message never crosses a page, so with the text in pages a scrolling message can be up to 181 characters. A project past 12 pages stops the build with a message saying so.
+
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/format-align-left.svg?v=3" width="24" height="34" align="top" alt="format align left icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/format-align-center.svg?v=3" width="24" height="34" align="top" alt="format align center icon"> <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/format-align-right.svg?v=3" width="24" height="34" align="top" alt="format align right icon">  
 **Justify** — left, center, or right. Only affects static text, not scrolling.
 
 - **Multiline** — word-wraps a static message onto a second line.
+
+&#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/content-duplicate.svg?v=3" width="24" height="34" align="top" alt="content duplicate icon">  
+**Duplicate this message** — adds a copy of the message after it.
 
 Click the chevron in the top-left corner to collapse a card; drag the strip at the top to reorder messages.
 
@@ -63,6 +68,10 @@ On the Actions tab, the **Text** category has these blocks:
 
 **Blink text [ ] forever, or [n] times, then clear text [ ]** — blinks the text forever or n times (1 to 16), optionally clearing it at the end.
 
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_blink_done.png?v=1" width="290" alt="When text blinking is done">
+
+**When text blinking is done** — runs the blocks inside once, in the frame after a Blink text block with a number of times has finished. Put it in code that runs every frame.
+
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_show_scroll.png?v=1" width="771" alt="Scroll text HELLO WORLD! every 20 frames, wait 30 at limits false start at end">  
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_show_named_scroll.png?v=2" width="815" alt="Scroll text Default every 20 frames, wait 30 at limits false start at end">  
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_show_by_id_scroll.png?v=1" width="727" alt="Scroll text ID 1 every 20 frames, wait 30 at limits false start at end">
@@ -93,6 +102,10 @@ On the Actions tab, the **Text** category has these blocks:
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_set_color.png?v=1" width="439" alt="Text set row 1 color to ( Color )">
 
 **Text set [row 1/row 2/both] color to [color]** — sets the message color for the chosen row.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_change_color.png?v=1" width="355" alt="Text change row 1 color by 16">
+
+**Text change [row 1 / row 2] color by [n]** — adds a number to the text color; 16 is the next hue, so inside an Every x frames block it cycles the color.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_set_cursor_color.png?v=1" width="490" alt="Text set scroll cursor color to ( Color )">  
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/text_minikernel_set_end_icon_color.png?v=1" width="446" alt="Text set end icon color to ( Color )">

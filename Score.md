@@ -14,11 +14,12 @@ Every font can be redrawn below; edits are kept per font (marked "(edited)") and
 - <a id="secondary-score-font"></a>**Secondary score font** — a second font the **Score set font to [primary/secondary]** block can switch to at runtime. **None** is the default.
   - The secondary font has the ten digits only and costs very little ROM.
   - With one chosen, **Edit primary / Edit secondary** buttons pick which font you draw, and **Use extra glyphs (10-15)** is turned off.
-  - Not available with the Squish fonts or the DPC+ kernel (the dropdown is disabled).
+  - Not available with the Squish fonts (the dropdown is disabled).
 
 - **Score background color** — the score row's background color; "Use background color" makes it track the live background. On the standard kernel it only takes effect when the Text Minikernel is in use; on DPC+ it always does.
 - **Add score padding** (Custom/Squish Custom only) — 0, 1 or 2 extra scanlines of background color after the digits.
 - <a id="five-score-digits"></a>**5 score digits** — shows five digits instead of six (scores up to 99999), centered. Applies to the standard kernel, DPC+ and the Text Minikernel.
+- <a id="score-layout"></a>**Score layout** — one score, or two scores side by side: 3 + 3, 4 + 2 or 5 + 1 digits (batari Basic's score minikernels on the standard kernel, drawn the same way by the DPC+ kernel; not on PXE). It is still one number, so 123456 shows as 123 456 with 3 + 3. The **Set score layout** block switches layouts while the game runs, and **Score left** / **Score right** read and change one side. Only the layouts the project uses go in the ROM.
 
 ## Drawing custom digits
 
@@ -26,7 +27,7 @@ The digit editors (Custom and Squish Custom show them at once; the other fonts s
 
 <img alt="image" src="images/646384f2-c775-4fbf-93d4-4884b44dd521.png" width="800" />
 
-- <a id="extra-glyphs"></a>**Use extra glyphs (10-15)** — adds 6 drawable glyph slots beyond the ten digits, costing 48 bytes of ROM.
+- <a id="extra-glyphs"></a>**Use extra glyphs (10-15)** — adds 6 drawable glyph slots beyond the ten digits, costing 48 bytes of ROM (none while all six are blank). A score digit set to 10 to 15 with the **Score digit set to** block shows glyph 10 to 15: symbols such as a heart, an arrow or a colon. The blocks that set or change the whole score make only digits 0 to 9, and adding to a score that has a digit of 10 to 15 gives wrong digits, so keep glyphs in digits the score does not count in. With **5 score digits** the leftmost digit is not drawn.
 - Each digit has an 8-pixel-wide pixel grid; the tools are described on the [Graphic Editor Toolbar](https://github.com/haroldo-ok/vcs-game-maker/wiki/Graphic-Editor-Toolbar) page.
 
 &#8203;<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/icon-set/restore.svg?v=3" width="24" height="34" align="top" alt="restore icon">  
@@ -41,6 +42,19 @@ On the Actions tab, the **Score** category has these blocks:
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_change.png?v=1" width="230" alt="Score change by 1">
 
 **Score** / **Score set to [n]** / **Score change by [n]** — reads, sets, or adds to the six-digit score.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_layout_set.png?v=1" width="335" alt="Set score layout to 3 + 3">
+
+<a id="score-layout"></a>**Set score layout to [one score / 3 + 3 / 4 + 2 / 5 + 1]** — switches how the score shows while the game runs: one six-digit score or two scores. The Score tab's layout shows first. Standard and DPC+ kernels.
+
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_left_get.png?v=1" width="157" alt="Score left">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_left_set.png?v=1" width="248" alt="Score left set to 0">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_left_change.png?v=1" width="274" alt="Score left change by 1">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_right_get.png?v=1" width="166" alt="Score right">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_right_set.png?v=1" width="257" alt="Score right set to 0">  
+<img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_right_change.png?v=1" width="283" alt="Score right change by 1">
+
+**Score left** / **Score right** and their **set to [n]** / **change by [n]** — read, set or add to one side of a two-score layout, 0 to 255 (a larger side reads 255). They follow the layout showing, and a change never carries into the other side.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_color_get.png?v=1" width="195" alt="Score color">  
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_color_set.png?v=1" width="404" alt="Score set color to ( Color )">  
@@ -60,12 +74,11 @@ On the Actions tab, the **Score** category has these blocks:
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_digit_set.png?v=1" width="293" alt="Score digit 1 set to 0">  
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_digit_change.png?v=1" width="320" alt="Score digit 1 change by 1">
 
-**Score digit [1-6]** / **...set to [n]** / **...change by [n]** — reads, sets, or changes one digit (0-9), left to right.
+**Score digit [1-6]** / **...set to [n]** / **...change by [n]** — reads, sets, or changes one digit (0-9), left to right. 10 to 15 show the [extra glyphs](#extra-glyphs) of the score font; change by does not carry into the next digit.
 
 <img src="https://raw.githubusercontent.com/wiki/haroldo-ok/vcs-game-maker/images/blocks/score_font_set.png?v=1" width="299" alt="Score set font to primary">
 
 **Score set font to [primary/secondary]** — switches the score digits to the primary or secondary font; does nothing without a secondary font.
-
 
 ---
 
